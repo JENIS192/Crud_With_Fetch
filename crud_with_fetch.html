@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>⚡ JeN ⚡</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --neon-blue: #00f3ff;
+  --neon-purple: #b967ff;
+  --neon-red: #ff2a6d;
+  --neon-green: #05ffa1;
+  --dark-bg: #0a0a16;
+  --darker-bg: #050510;
+  --card-bg: rgba(10, 15, 30, 0.85);
+  --glow-blue: 0 0 20px rgba(0, 243, 255, 0.7);
+  --glow-purple: 0 0 20px rgba(185, 103, 255, 0.7);
+  --glow-red: 0 0 20px rgba(255, 42, 109, 0.7);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Exo 2', 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(0, 243, 255, 0.08) 0%, transparent 30%),
+    radial-gradient(circle at 80% 70%, rgba(185, 103, 255, 0.06) 0%, transparent 30%),
+    radial-gradient(circle at 40% 80%, rgba(255, 42, 109, 0.05) 0%, transparent 30%),
+    linear-gradient(135deg, var(--darker-bg) 0%, #0c0c20 30%, #101030 70%, var(--darker-bg) 100%);
+  padding: 20px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ANIMATED MATRIX BACKGROUND */
+.matrix-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.15;
+  z-index: -1;
+}
+
+.matrix-code {
+  position: absolute;
+  color: var(--neon-blue);
+  font-family: 'Courier New', monospace;
+  font-size: 18px;
+  animation: matrixFall linear infinite;
+  text-shadow: 0 0 10px var(--neon-blue);
+  opacity: 0;
+}
+
+@keyframes matrixFall {
+  0% {
+    transform: translateY(-100px) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) translateX(20px);
+    opacity: 0;
+  }
+}
+
+/* QUANTUM PARTICLES */
+.quantum-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--neon-purple);
+  border-radius: 50%;
+  filter: blur(1px);
+  animation: quantumMove 20s infinite linear;
+}
+
+@keyframes quantumMove {
+  0%, 100% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* MAIN CARD WITH EXTREME GLASS EFFECT */
+.card {
+  width: 100%;
+  max-width: 450px;
+  padding: 40px;
+  background: rgba(10, 15, 30, 0.75);
+  backdrop-filter: blur(25px) saturate(180%);
+  -webkit-backdrop-filter: blur(25px) saturate(180%);
+  border-radius: 24px;
+  animation: quantumAppear 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  z-index: 10;
+  border: 1px solid rgba(0, 243, 255, 0.2);
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 1px rgba(0, 243, 255, 0.1),
+    0 0 50px rgba(0, 243, 255, 0.1);
+}
+
+#dashboard {
+  max-width: 1000px;
+  background: rgba(10, 15, 30, 0.9);
+}
+
+/* HOLOGRAM EFFECT ON CARDS */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 243, 255, 0.1),
+    rgba(185, 103, 255, 0.1),
+    transparent
+  );
+  animation: hologramScan 4s infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes hologramScan {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes quantumAppear {
+  from { 
+    transform: translateY(100px) rotateX(15deg) scale(0.9); 
+    opacity: 0; 
+    filter: blur(10px);
+  }
+  to { 
+    transform: translateY(0) rotateX(0) scale(1); 
+    opacity: 1; 
+    filter: blur(0);
+  }
+}
+
+/* HEADER WITH NEON GLOW */
+.auth-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 35px;
+  position: relative;
+}
+
+.auth-icon {
+  font-size: 3.5rem;
+  margin-right: 20px;
+  background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(var(--glow-blue));
+  animation: iconFloat 3s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-weight: 800;
+  color: #fff;
+  position: relative;
+  padding-bottom: 15px;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 2.2rem;
+  text-shadow: 
+    0 0 10px var(--neon-blue),
+    0 0 20px var(--neon-blue),
+    0 0 30px var(--neon-blue);
+  animation: textGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes textGlow {
+  0% { text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue); }
+  100% { text-shadow: 0 0 20px var(--neon-purple), 0 0 40px var(--neon-purple), 0 0 60px var(--neon-purple); }
+}
+
+h2:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--neon-blue),
+    var(--neon-purple),
+    var(--neon-red),
+    transparent
+  );
+  border-radius: 2px;
+  box-shadow: 0 0 20px var(--neon-blue);
+}
+
+/* ENHANCED INPUT FIELDS */
+.input-group {
+  position: relative;
+  margin-bottom: 25px;
+  transition: all 0.3s ease;
+}
+
+.input-group:hover {
+  transform: translateX(5px);
+}
+
+.input-group i {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--neon-blue);
+  font-size: 20px;
+  text-shadow: var(--glow-blue);
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+input {
+  width: 100%;
+  padding: 18px 20px 18px 55px;
+  border: none;
+  border-radius: 16px;
+  outline: none;
+  font-size: 16px;
+  background: rgba(20, 25, 40, 0.7);
+  color: #fff;
+  border: 1px solid rgba(0, 243, 255, 0.3);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 
+    inset 0 2px 10px rgba(0, 0, 0, 0.5),
+    0 5px 20px rgba(0, 0, 0, 0.3);
+  letter-spacing: 0.5px;
+}
+
+input:focus {
+  background: rgba(25, 30, 45, 0.9);
+  border-color: var(--neon-blue);
+  box-shadow: 
+    inset 0 2px 15px rgba(0, 0, 0, 0.7),
+    0 0 30px rgba(0, 243, 255, 0.4),
+    inset 0 0 20px rgba(0, 243, 255, 0.1);
+  transform: scale(1.02);
+}
+
+/* QUANTUM BUTTONS */
+button {
+  width: 100%;
+  padding: 20px;
+  border: none;
+  border-radius: 16px;
+  outline: none;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 243, 255, 0.1) 0%,
+    rgba(185, 103, 255, 0.1) 50%,
+    rgba(255, 42, 109, 0.1) 100%
+  );
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  margin-top: 10px;
+  letter-spacing: 1.5px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0, 243, 255, 0.3);
+  text-transform: uppercase;
+  font-family: 'Orbitron', sans-serif;
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: 0.5s;
+}
+
+button:hover::before {
+  left: 100%;
+}
+
+button:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.7),
+    0 0 40px rgba(0, 243, 255, 0.5),
+    inset 0 0 20px rgba(0, 243, 255, 0.1);
+  background: linear-gradient(
+    135deg,
+    rgba(0, 243, 255, 0.2) 0%,
+    rgba(185, 103, 255, 0.2) 50%,
+    rgba(255, 42, 109, 0.2) 100%
+  );
+  letter-spacing: 2px;
+}
+
+button:active {
+  transform: translateY(0) scale(0.98);
+  transition: 0.1s;
+}
+
+/* DASHBOARD ENHANCEMENTS */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(0, 243, 255, 0.3);
+}
+
+.logout-btn {
+  width: auto;
+  padding: 15px 30px;
+  background: linear-gradient(135deg, rgba(255, 42, 109, 0.2), rgba(185, 103, 255, 0.2));
+  border: 1px solid rgba(255, 42, 109, 0.4);
+  font-size: 16px;
+}
+
+.logout-btn:hover {
+  box-shadow: 0 20px 40px rgba(255, 42, 109, 0.4);
+}
+
+.post-input-container {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+#postInput {
+  flex: 1;
+  padding: 20px 25px;
+  border-radius: 16px;
+  font-size: 18px;
+  background: rgba(20, 25, 40, 0.8);
+}
+
+#addBtn {
+  width: auto;
+  padding: 20px 40px;
+  white-space: nowrap;
+  background: linear-gradient(135deg, rgba(5, 255, 161, 0.2), rgba(0, 243, 255, 0.2));
+  border: 1px solid rgba(5, 255, 161, 0.4);
+}
+
+/* POST CARDS WITH DEPTH EFFECT */
+.posts-container {
+  margin-top: 30px;
+  display: grid;
+  gap: 20px;
+}
+
+.post {
+  background: linear-gradient(
+    135deg,
+    rgba(20, 25, 40, 0.9) 0%,
+    rgba(30, 35, 50, 0.9) 100%
+  );
+  padding: 25px;
+  border-radius: 20px;
+  animation: postAppear 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border-left: 6px solid var(--neon-blue);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 15px 35px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.post::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 100%;
+  background: linear-gradient(to bottom, var(--neon-blue), var(--neon-purple));
+  opacity: 0.7;
+}
+
+.post:hover {
+  transform: translateY(-10px) translateX(5px);
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.7),
+    0 0 40px rgba(0, 243, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  border-left-color: var(--neon-purple);
+}
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+}
+
+.post-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.6;
+  flex: 1;
+  padding-right: 20px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* ACTION BUTTONS */
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.actions button {
+  width: auto;
+  padding: 12px 24px;
+  font-size: 14px;
+  border-radius: 12px;
+  margin: 0;
+  font-family: 'Exo 2', sans-serif;
+  text-transform: none;
+  letter-spacing: 1px;
+}
+
+.actions button:first-child {
+  background: linear-gradient(135deg, rgba(0, 243, 255, 0.2), rgba(5, 255, 161, 0.2));
+  border: 1px solid rgba(0, 243, 255, 0.4);
+}
+
+.actions button:last-child {
+  background: linear-gradient(135deg, rgba(255, 42, 109, 0.2), rgba(185, 103, 255, 0.2));
+  border: 1px solid rgba(255, 42, 109, 0.4);
+}
+
+/* EMPTY STATE */
+.empty-posts {
+  text-align: center;
+  padding: 60px 20px;
+  color: rgba(255, 255, 255, 0.6);
+  font-style: italic;
+  font-size: 1.2rem;
+}
+
+.empty-posts i {
+  font-size: 4rem;
+  margin-bottom: 25px;
+  display: block;
+  background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 20px var(--neon-blue));
+  animation: iconFloat 3s ease-in-out infinite;
+}
+
+/* NEON TEXT */
+.neon-text {
+  background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple), var(--neon-red));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+}
+
+/* PULSE ANIMATION */
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+/* FLOATING PARTICLES */
+.floating-particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: var(--neon-blue);
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(1px);
+  animation: floatAround 20s infinite linear;
+}
+
+@keyframes floatAround {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(100px, 100px);
+  }
+  50% {
+    transform: translate(50px, -100px);
+  }
+  75% {
+    transform: translate(-100px, 50px);
+  }
+}
+
+@keyframes postAppear {
+  from { 
+    opacity: 0; 
+    transform: scale(0.8) rotateX(15deg); 
+    filter: blur(5px);
+  }
+  to { 
+    opacity: 1; 
+    transform: scale(1) rotateX(0); 
+    filter: blur(0);
+  }
+}
+
+.hidden { display: none; }
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  .card {
+    padding: 30px;
+    max-width: 95%;
+  }
+  
+  .dashboard-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .logout-btn {
+    align-self: flex-end;
+    margin-top: 15px;
+  }
+  
+  .post-input-container {
+    flex-direction: column;
+  }
+  
+  #addBtn {
+    width: 100%;
+  }
+  
+  h2 {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 25px 20px;
+  }
+  
+  .post-header {
+    flex-direction: column;
+  }
+  
+  .actions {
+    margin-top: 15px;
+    width: 100%;
+    justify-content: flex-end;
+  }
+  
+  .auth-icon {
+    font-size: 2.5rem;
+  }
+  
+  h2 {
+    font-size: 1.5rem;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- MATRIX BACKGROUND -->
+<div class="matrix-bg" id="matrixBg"></div>
+
+<!-- QUANTUM PARTICLES -->
+<div id="quantumParticles"></div>
+
+<!-- AUTH CARD -->
+<div class="card" id="authCard">
+  <div class="auth-header">
+    <i class="fas fa-atom auth-icon"></i>
+    <h2 id="authTitle"><span class="neon-text">JeN LOGIN</span></h2>
+  </div>
+
+  <div class="input-group">
+    <i class="fas fa-user-astronaut"></i>
+    <input id="name" placeholder="Identity" class="hidden">
+  </div>
+
+  <div class="input-group">
+    <i class="fas fa-envelope"></i>
+    <input id="email" placeholder="Email Address (lowercase6-20@gmail.com)">
+  </div>
+
+  <div class="input-group">
+    <i class="fas fa-key"></i>
+    <input id="password" placeholder="Encryption Key" type="password">
+  </div>
+
+  <div class="input-group">
+    <i class="fas fa-fingerprint"></i>
+    <input id="confirm" placeholder="Confirm Encryption" type="password" class="hidden">
+  </div>
+
+  <button onclick="authAction()" class="pulse">
+    <i class="fas fa-bolt"></i> INITIATE SYNC
+  </button>
+
+  <div class="toggle-auth">
+    <span id="toggleText" onclick="toggleAuth()" class="neon-text">
+      <i class="fas fa-sync-alt"></i> SWITCH TO  REGISTRATION
+    </span>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="card hidden" id="dashboard">
+  <div class="dashboard-header">
+    <h2><i class="fas fa-brain"></i> <span class="neon-text">COMMAND CENTER</span></h2>
+    <button class="logout-btn" onclick="logout()">
+      <i class="fas fa-sign-out-alt"></i> LOGOUT
+    </button>
+  </div>
+
+  <div class="post-input-container">
+    <input id="postInput" placeholder="Enter data stream...">
+    <button id="addBtn" onclick="addPost()">
+      <i class="fas fa-plus-circle"></i> Post DATA
+    </button>
+  </div>
+
+  <div id="posts">
+    <div class="empty-posts">
+      <i class="fas fa-satellite"></i>
+      <p>database empty. Initiate data transmission.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ENHANCED MATRIX BACKGROUND
+function createMatrixBackground() {
+  const matrixBg = document.getElementById('matrixBg');
+  const chars = '01abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ$+-*/=%"\'#&_(),.;:?!\\|{}<>[]^~';
+  
+  for (let i = 0; i < 50; i++) {
+    const code = document.createElement('div');
+    code.className = 'matrix-code';
+    code.textContent = chars[Math.floor(Math.random() * chars.length)];
+    code.style.left = `${Math.random() * 100}%`;
+    code.style.animationDelay = `${Math.random() * 5}s`;
+    code.style.animationDuration = `${3 + Math.random() * 10}s`;
+    matrixBg.appendChild(code);
+  }
+}
+
+// QUANTUM PARTICLES
+function createQuantumParticles() {
+  const container = document.getElementById('quantumParticles');
+  const colors = ['#00f3ff', '#b967ff', '#ff2a6d', '#05ffa1'];
+  
+  for (let i = 0; i < 30; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'quantum-particle';
+    particle.style.left = `${Math.random() * 100}%`;
+    particle.style.top = `${Math.random() * 100}%`;
+    particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+    particle.style.width = `${Math.random() * 6 + 2}px`;
+    particle.style.height = particle.style.width;
+    particle.style.animationDelay = `${Math.random() * 20}s`;
+    container.appendChild(particle);
+  }
+  
+  for (let i = 0; i < 20; i++) {
+    const floatParticle = document.createElement('div');
+    floatParticle.className = 'floating-particle';
+    floatParticle.style.left = `${Math.random() * 100}%`;
+    floatParticle.style.top = `${Math.random() * 100}%`;
+    floatParticle.style.background = colors[Math.floor(Math.random() * colors.length)];
+    floatParticle.style.animationDuration = `${15 + Math.random() * 30}s`;
+    container.appendChild(floatParticle);
+  }
+}
+
+// NEXUS SOUND EFFECTS
+function playSound(type) {
+  if (type === 'auth') {
+    // Simulated sound effect
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    const oscillator = audioContext.createOscillator();
+    const gainNode = audioContext.createGain();
+    
+    oscillator.connect(gainNode);
+    gainNode.connect(audioContext.destination);
+    
+    oscillator.frequency.setValueAtTime(400, audioContext.currentTime);
+    oscillator.frequency.exponentialRampToValueAtTime(800, audioContext.currentTime + 0.3);
+    
+    gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+    
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + 0.3);
+  }
+}
+
+// ENHANCED UI ANIMATIONS
+function animateElement(element, animation) {
+  element.style.animation = 'none';
+  void element.offsetWidth; // Trigger reflow
+  element.style.animation = animation;
+}
+
+// APPLICATION LOGIC
+const API = "https://jsonplaceholder.typicode.com/posts";  
+let isSignup = false;
+let editId = null;
+let editElement = null;
+
+/* QUANTUM TOGGLE AUTH */
+function toggleAuth() {
+  isSignup = !isSignup;
+  authTitle.innerHTML = isSignup ? 
+    '<span class="neon-text">JeN REGISTRATION</span>' : 
+    '<span class="neon-text">JeN LOGIN</span>';
+  nameInput.classList.toggle("hidden");
+  confirmInput.classList.toggle("hidden");
+  toggleText.innerHTML = isSignup ? 
+    '<i class="fas fa-sync-alt"></i> SWITCH TO LOGIN' : 
+    '<i class="fas fa-sync-alt"></i> SWITCH TO REGISTRATION';
+  
+  animateElement(authCard, 'quantumAppear 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)');
+  playSound('auth');
+}
+
+/* QUANTUM AUTHENTICATION */
+function authAction() {
+  const name = nameInput.value;
+  const email = emailInput.value;
+  const pass = passwordInput.value;
+  const conf = confirmInput.value;
+  
+  // EMAIL VALIDATION - ONLY ALLOW: lowercase letters + numbers (6-20 chars) @gmail.com
+  const emailPattern = /^[a-z0-9]+@[a-z]{3,5}.[a-z]{2,5}$/;  
+  
+  //Pasword pattern
+  const passPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{5,}$/; 
+
+  if (isSignup) {
+    if (!name || !email || !pass || !conf) {
+      showNotification("All fields required for registration", "error");
+      return;
+    }
+    
+    // Validate email format
+    if (!emailPattern.test(email)) {
+      showNotification("Invalid email! Must be: lowercase letters or numbers @gmail.com", "error");
+      
+      return;
+    }
+    
+    if (!passPattern.test(pass)) {
+      showNotification("Password must contain: uppercase, lowercase, number, special character, and be at least 5 chars Like J.en@123", "error");
+      return;
+    }
+    if (pass !== conf) {
+      showNotification("Password mismatch - recalibrate encryption", "error");
+      return;
+    }
+    
+    
+    
+    // Enhanced user storage with quantum metadata
+    const user = {
+      email,
+      pass,
+      name,
+      registered: new Date().toISOString(),
+      quantumId: 'NEXUS-' + Date.now().toString(36).toUpperCase()
+    }; 
+    
+    localStorage.setItem("nexus_user", JSON.stringify(user));  
+    showNotification("Registration successful - identity established", "success"); 
+    
+    toggleAuth();
+  } else { 
+    // Validate email format for login too
+    if (!emailPattern.test(email)) {
+      showNotification("Invalid email! Must be: lowercase letters or numbers @gmail.com" ,"error");
+      return;
+    }
+    
+    const user = JSON.parse(localStorage.getItem("nexus_user"));
+    if (!user || user.email !== email || user.pass !== pass) {
+      showNotification("Access denied - credentials invalid", "error");
+      return;
+    }
+    
+    // Quantum transition effect
+    authCard.style.animation = 'quantumAppear 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) reverse forwards';
+    setTimeout(() => {
+      authCard.classList.add("hidden");
+      dashboard.classList.remove("hidden");
+      animateElement(dashboard, 'quantumAppear 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275)');
+      fetchPosts();
+    }, 600);
+    
+    showNotification(`Welcome back, ${user.name || 'Traveler'}`, "success");
+  }
+  
+  playSound('auth');
+}
+
+/* QUANTUM LOGOUT */
+function logout() {
+  if (confirm("Initiate logout sequence?")) {
+    dashboard.style.animation = 'quantumAppear 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) reverse forwards';
+    setTimeout(() => {
+      dashboard.classList.add("hidden");
+      authCard.classList.remove("hidden");
+      animateElement(authCard, 'quantumAppear 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275)');
+    }, 600);
+    
+    showNotification("Logout complete - nexus connection severed", "info");
+  }
+}
+
+/* NEXUS NOTIFICATION SYSTEM */
+function showNotification(message, type = "info") {
+  // Create notification element
+  const notification = document.createElement('div');
+  notification.style.cssText = `
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 20px;
+    background: rgba(10, 15, 30, 0.95);
+    color: white;
+    border-radius: 12px;
+    border-left: 4px solid ${type === 'error' ? '#ff2a6d' : type === 'success' ? '#05ffa1' : '#00f3ff'};
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 30px rgba(0,243,255,0.3);
+    z-index: 1000;
+    transform: translateX(150%);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    max-width: 400px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0,243,255,0.2);
+  `;
+  
+  notification.innerHTML = `
+    <div style="display: flex; align-items: center; gap: 15px;">
+      <i class="fas fa-${type === 'error' ? 'exclamation-triangle' : type === 'success' ? 'check-circle' : 'info-circle'}" 
+         style="color: ${type === 'error' ? '#ff2a6d' : type === 'success' ? '#05ffa1' : '#00f3ff'}; font-size: 24px;"></i>
+      <div>
+        <strong style="display: block; margin-bottom: 5px; font-family: 'Orbitron';">${type.toUpperCase()}</strong>
+        <span>${message}</span>
+      </div>
+    </div>
+  `;
+  
+  document.body.appendChild(notification);
+  
+  // Animate in
+  setTimeout(() => notification.style.transform = 'translateX(0)', 10);
+  
+  // Remove after delay
+  setTimeout(() => {
+    notification.style.transform = 'translateX(150%)';
+    setTimeout(() => notification.remove(), 400);
+  }, 4000);
+}
+
+/* QUANTUM DATA FETCH */
+async function fetchPosSts() {
+  try {
+    const res = await fetch(API + "?_limit=2");
+    const data = await res.json();
+    posts.innerHTML = "";
+    
+    // Add shimmer effect while loading
+    posts.innerHTML = `
+      <div style="text-align: center; padding: 40px; color: var(--neon-blue);">
+        <i class="fas fa-sync fa-spin" style="font-size: 2rem; margin-bottom: 15px;"></i>
+        <p>Loading quantum data stream...</p>
+      </div>
+    `;
+    
+    setTimeout(() => {
+      posts.innerHTML = "";
+      data.forEach(renderPost);
+    }, 800);
+    
+  } catch (error) {
+    showNotification("Connection unstable - retrying...", "error");
+  }
+}
+
+/* ENHANCED RENDER POST */
+function renderPost(p, index = 0) {
+  const emptyMessage = document.querySelector('.empty-posts');
+  if (emptyMessage) emptyMessage.remove();
+  
+  const div = document.createElement("div");
+  div.className = "post";
+  div.style.animationDelay = `${index * 0.1}s`;
+  
+  const colors = ['#00f3ff', '#b967ff', '#ff2a6d', '#05ffa1'];
+  const randomColor = colors[Math.floor(Math.random() * colors.length)];
+  
+  div.innerHTML = `
+    <div class="post-header">
+      <h4 class="post-title" style="color: ${randomColor}">${p.title}</h4>
+      <div class="actions">
+        <button onclick="startEdit(${p.id},this)">
+          <i class="fas fa-edit"></i> EDIT
+        </button>
+        <button onclick="deletePost(${p.id},this)">
+          <i class="fas fa-trash"></i> ERASE DATA
+        </button>
+      </div>
+    </div>
+    <div style="margin-top: 10px; color: rgba(255,255,255,0.7); font-size: 14px;">
+      <i class="fas fa-hashtag"></i> QuantumID: ${p.id} | 
+      <i class="fas fa-clock"></i> ${new Date().toLocaleTimeString()}
+    </div>
+  `;
+  
+  posts.appendChild(div);
+}
+
+/* QUANTUM EDIT */
+function startEdit(id, btn) {
+  editId = id;
+  editElement = btn.closest(".post");
+  const currentTitle = editElement.querySelector(".post-title").innerText;
+  postInput.value = currentTitle;
+  addBtn.innerHTML = '<i class="fas fa-save"></i> UPDATE DATA';
+  postInput.focus();
+  
+  // Highlight the post being edited
+  editElement.style.boxShadow = '0 0 30px rgba(5, 255, 161, 0.5)';
+  showNotification("Edit mode activated - modify data stream", "info");
+}
+
+/* QUANTUM ADD/UPDATE */
+async function addPost() {
+  const title = postInput.value;
+  if (!title) {
+    showNotification("Data stream cannot be empty", "error");
+    return;
+  }
+
+  if (editId) {
+    // Update with quantum animation
+    editElement.style.animation = 'postAppear 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) reverse';
+    
+    setTimeout(async () => {
+      await fetch(API + "/" + editId, {
+        method: "PUT",
+        body: JSON.stringify({ title }),
+        headers: { 'Content-type': 'application/json' }
+      });
+      
+      editElement.remove();
+      renderPost({ id: editId, title }, 0);
+      editId = null;
+      editElement = null;
+      addBtn.innerHTML = '<i class="fas fa-plus-circle"></i> TRANSMIT DATA';
+      showNotification("Data stream updated successfully", "success");
+    }, 600);
+    
+  } else {
+    // Add new with quantum effect
+    await fetch(API, {
+      method: "POST",
+      body: JSON.stringify({ title }),
+      headers: { 'Content-type': 'application/json' }
+    });
+    
+    renderPost({ id: Date.now(), title }, 0);
+    showNotification("New data stream transmitted", "success");
+  }
+  
+  postInput.value = "";
+  playSound('auth');
+}
+
+/* QUANTUM DELETE */
+async function deletePost(id, btn) {
+  if (!confirm("Initiate data erasure sequence?")) return;
+  
+  const postElement = btn.closest(".post");
+  postElement.style.animation = 'postAppear 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) reverse';
+  
+  setTimeout(async () => {
+    await fetch(API + "/" + id, { method: "DELETE" });
+    postElement.remove();
+    
+    if (posts.children.length === 0) {
+      posts.innerHTML = `
+        <div class="empty-posts">
+          <i class="fas fa-satellite"></i>
+          <p>database empty. Initiate data transmission.</p>
+        </div>`;
+    }
+    
+    showNotification("Data stream successfully erased", "info");
+  }, 600);
+}
+
+/* INITIALIZE QUANTUM ENVIRONMENT */
+window.addEventListener('DOMContentLoaded', () => {
+  createMatrixBackground();
+  createQuantumParticles();
+  
+  // Initialize references
+  window.authCard = document.getElementById("authCard");
+  window.dashboard = document.getElementById("dashboard");
+  window.posts = document.getElementById("posts");
+  window.postInput = document.getElementById("postInput");
+  window.addBtn = document.getElementById("addBtn");
+  window.authTitle = document.getElementById("authTitle");
+  window.nameInput = document.getElementById("name");
+  window.emailInput = document.getElementById("email");
+  window.passwordInput = document.getElementById("password");
+  window.confirmInput = document.getElementById("confirm");
+  window.toggleText = document.getElementById("toggleText");
+  
+  // Check for existing quantum session
+  const user = JSON.parse(localStorage.getItem("nexus_user"));
+  if (user && user.email) {
+    emailInput.value = user.email;
+    showNotification("Session detected - ready for authentication", "info");
+  }
+  
+  // Add interactive background updates
+  setInterval(() => {
+    const particles = document.querySelectorAll('.quantum-particle, .floating-particle');
+    particles.forEach(p => {
+      if (Math.random() > 0.95) {
+        p.style.background = ['#00f3ff', '#b967ff', '#ff2a6d', '#05ffa1'][Math.floor(Math.random() * 4)];
+      }
+    });
+  }, 2000);
+});
+
+// Add keyboard shortcuts
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey && e.key === 'Enter' && !dashboard.classList.contains('hidden')) {
+    addPost();
+  }
+  
+  if (e.key === 'Escape' && editId) {
+    editId = null;
+    editElement = null;
+    postInput.value = "";
+    addBtn.innerHTML = '<i class="fas fa-plus-circle"></i> TRANSMIT DATA';
+    showNotification("Edit mode cancelled", "info");
+  }
+});
+</script>
+
+</body>
+</html>
